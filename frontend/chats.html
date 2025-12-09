@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat con Psicólogos - Tamagotchi Salud Mental</title>
+  <style>
+    :root {
+      --primary: #6c5ce7;
+      --secondary: #a29bfe;
+      --success: #00d2d3;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #2d3436;
+      --light: #dfe6e9;
+      --border: #e0e7ff;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 0;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: white;
+    }
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .back-button {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+    .psicologos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .psicologo-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .psicologo-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(108,92,231,0.25);
+    }
+    .status {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 14px;
+      height: 14px;
+      background: #00d2d3;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(0,210,211,0.3);
+      animation: pulse 2s infinite;
+    }
+    .status.offline { background: #b2bec3; box-shadow: 0 0 0 4px rgba(178,190,195,0.3); }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 4px rgba(0,210,211,0.3); }
+      70% { box-shadow: 0 0 0 10px rgba(0,210,211,0); }
+      100% { box-shadow: 0 0 0 4px rgba(0,210,211,0.3); }
+    }
+    .psicologo-header {
+      height: 120px;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      position: relative;
+    }
+    .psicologo-foto {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 6px solid white;
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      object-fit: cover;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .psicologo-body {
+      padding: 50px 20px 25px;
+      text-align: center;
+    }
+    .psicologo-nombre {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .especialidad {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+    .descripcion {
+      color: #636e72;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .horario {
+      background: #f1f2f6;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: #2d3436;
+      margin-bottom: 20px;
+    }
+    .btn-chat {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 80%;
+    }
+    .btn-chat:hover {
+      background: #5f4fd7;
+      transform: translateY(-2px);
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 20px;
+      overflow: hidden;
+      animation: modalShow 0.4s ease;
+    }
+    @keyframes modalShow {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-header {
+      background: var(--primary);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .modal-body {
+      padding: 25px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+    textarea {
+      height: 120px;
+      resize: none;
+    }
+    .btn-enviar {
+      background: var(--success);
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      width: 100%;
+      cursor: pointer;
+    }
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: white;
+    }
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.2rem; }
+      .psicologos-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <a href="index.html" class="back-button">Regresar</a>
+      <h1>Chat con Psicólogos</h1>
+      <p>Habla con profesionales certificados cuando más lo necesites. Tu bienestar es lo primero.</p>
+    </header>
+
+    <div class="psicologos-grid">
+
+      <!-- Psicóloga 1 -->
+      <div class="psicologo-card">
+        <div class="status"></div>
+        <div class="psicologo-header"></div>
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dra. Ana García" class="psicologo-foto">
+        <div class="psicologo-body">
+          <h3 class="psicologo-nombre">Dra. Ana García</h3>
+          <p class="especialidad">Psicología Clínica • Terapia Cognitivo-Conductual</p>
+          <p class="descripcion">Especialista en ansiedad, depresión y estrés postraumático. 12 años de experiencia.</p>
+          <div class="horario">Disponible hoy • 10:00 - 20:00</div>
+          <button class="btn-chat" onclick="abrirChat('Ana')">Iniciar Chat</button>
+        </div>
+      </div>
+
+      <!-- Psicólogo 2 -->
+      <div class="psicologo-card">
+        <div class="status"></div>
+        <div class="psicologo-header"></div>
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Luis Ramírez" class="psicologo-foto">
+        <div class="psicologo-body">
+          <h3 class="psicologo-nombre">Dr. Luis Ramírez</h3>
+          <p class="especialidad">Psicología Positiva • Mindfulness</p>
+          <p class="descripcion">Experto en desarrollo personal, manejo de emociones y bienestar emocional.</p>
+          <div class="horario">Disponible hoy • 14:00 - 22:00</div>
+          <button class="btn-chat" onclick="abrirChat('Luis')">Iniciar Chat</button>
+        </div>
+      </div>
+
+      <!-- Psicóloga 3 -->
+      <div class="psicologo-card">
+        <div class="status offline"></div>
+        <div class="psicologo-header"></div>
+        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Lic. Sofía Mendoza" class="psicologo-foto">
+        <div class="psicologo-body">
+          <h3 class="psicologo-nombre">Lic. Sofía Mendoza</h3>
+          <p class="especialidad">Terapia Infantil y Juvenil</p>
+          <p class="descripcion">Especializada en adolescentes y jóvenes. Enfoque empático y creativo.</p>
+          <div class="horario">Disponible mañana • 9:00 - 15:00</div>
+          <button class="btn-chat" disabled style="background:#95a5a6; cursor:not-allowed;">No disponible</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal de contacto -->
+  <div id="chatModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Contacto con Psicólogo</h2>
+        <span class="close" onclick="cerrarChat()">×</span>
+      </div>
+      <div class="modal-body">
+        <p><strong>Importante:</strong> Este es un primer contacto. Un psicólogo te responderá en menos de 24 horas.</p>
+        <form onsubmit="enviarMensaje(event)">
+          <div class="form-group">
+            <label>Tu nombre</label>
+            <input type="text" required placeholder="Ej. María López">
+          </div>
+          <div class="form-group">
+            <label>¿Cómo te sientes hoy?</label>
+            <textarea required placeholder="Cuéntame brevemente cómo te sientes o qué necesitas hablar..."></textarea>
+          </div>
+          <button type="submit" class="btn-enviar">Enviar mensaje seguro</button>
+        </form>
+        <p style="font-size:0.85rem; color:#636e72; margin-top:20px; text-align:center;">
+          Tus datos están protegidos • Cifrado de extremo a extremo • Cumple con NOM-035
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function abrirChat(nombre) {
+      document.getElementById('chatModal').style.display = 'flex';
+    }
+
+    function cerrarChat() {
+      document.getElementById('chatModal').style.display = 'none';
+    }
+
+    function enviarMensaje(e) {
+      e.preventDefault();
+      alert("¡Mensaje enviado con éxito!\n\nUn psicólogo te contactará en las próximas horas.\nEstás haciendo algo muy valioso por tu salud mental.");
+      cerrarChat();
+      e.target.reset();
+    }
+
+    // Cerrar modal al hacer clic fuera
+    window.onclick = function(e) {
+      if (e.target === document.getElementById('chatModal')) {
+        cerrarChat();
+      }
+    }
+  </script>
+</body>
+</html>

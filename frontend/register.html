@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta - Tamagotchi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .register-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            max-width: 400px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+        .register-card:hover {
+            transform: translateY(-5px);
+        }
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            transition: border-color 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+        .btn-primary {
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-weight: 600;
+            background: #007bff;
+            border: none;
+            transition: background 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        .text-danger {
+            font-size: 0.9rem;
+            animation: fadeIn 0.5s ease-in;
+        }
+        .back-to-login {
+            font-size: 0.9rem;
+            color: #007bff;
+            transition: color 0.3s ease;
+        }
+        .back-to-login:hover {
+            color: #0056b3;
+        }
+        .form-check-label a {
+            color: #007bff;
+            text-decoration: underline;
+        }
+        .form-check-label a:hover {
+            color: #0056b3;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 576px) {
+            .register-card {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-card">
+        <h2 class="text-center mb-4">Crear Cuenta</h2>
+        <form id="registerForm">
+            <div class="mb-3">
+                <input
+                    type="text"
+                    id="usuario"
+                    class="form-control"
+                    placeholder="Usuario"
+                    required
+                    autocomplete="username"
+                />
+            </div>
+            <div class="mb-3">
+                <input
+                    type="email"
+                    id="correo"
+                    class="form-control"
+                    placeholder="Correo electrónico"
+                    required
+                    autocomplete="email"
+                />
+            </div>
+            <div class="mb-3">
+                <input
+                    type="password"
+                    id="contrasena"
+                    class="form-control"
+                    placeholder="Contraseña"
+                    required
+                    autocomplete="new-password"
+                />
+            </div>
+
+            <!-- Aceptar Términos y Aviso de Privacidad -->
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="aceptarTerminos" required>
+                <label class="form-check-label" for="aceptarTerminos">
+                    Acepto los <a href="#" data-bs-toggle="modal" data-bs-target="#modalTerminos">Términos y Condiciones</a> y he leído el <a href="#" data-bs-toggle="modal" data-bs-target="#modalPrivacidad">Aviso de Privacidad</a>.
+                </label>
+            </div>
+
+            <button type="submit" id="btnRegister" class="btn btn-primary w-100">Crear Cuenta</button>
+        </form>
+        <div class="mt-3 text-center">
+            <a href="login.html" class="back-to-login text-decoration-none">¿Ya tienes cuenta? Inicia sesión</a>
+        </div>
+        <p id="mensaje" class="mt-3 text-danger text-center"></p>
+    </div>
+
+    <!-- Modal Términos y Condiciones -->
+    <div class="modal fade" id="modalTerminos" tabindex="-1" aria-labelledby="modalTerminosLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTerminosLabel">Términos y Condiciones de Uso - Tamagotchi Salud Mental</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Última actualización: 08 de diciembre de 2025</strong></p>
+
+                    <p>Bienvenido(a) a <strong>Tamagotchi Salud Mental</strong> (en adelante “la Plataforma”). Al crear una cuenta, acceder o utilizar cualquiera de nuestros servicios, aceptas de manera íntegra y sin reservas los presentes Términos y Condiciones de Uso (en adelante “T&C”). Si no estás de acuerdo con alguno de los puntos, te pedimos abstenerte de usar la Plataforma.</p>
+
+                    <h5>1. Definiciones</h5>
+                    <ul>
+                        <li><strong>Usuario:</strong> Toda persona que se registre o navegue en la Plataforma.</li>
+                        <li><strong>Cuenta:</strong> El perfil personal creado mediante registro.</li>
+                        <li><strong>Contenido:</strong> Textos, imágenes, videos, códigos y cualquier material publicado en la Plataforma.</li>
+                    </ul>
+
+                    <h5>2. Aceptación de los T&C</h5>
+                    <p>Al marcar la casilla “Acepto los Términos y Condiciones y he leído el Aviso de Privacidad” durante el registro, manifiestas tu consentimiento libre, informado, específico e inequívoco. Esta aceptación tiene el mismo valor legal que una firma autógrafa.</p>
+
+                    <h5>3. Registro y Cuenta</h5>
+                    <ul>
+                        <li>Debes ser mayor de 18 años o contar con autorización de tus tutores.</li>
+                        <li>Los datos proporcionados deben ser veraces, completos y actualizados.</li>
+                        <li>Es tu responsabilidad mantener la confidencialidad de tus credenciales.</li>
+                        <li>Solo se permite una cuenta por persona. Cuentas duplicadas serán suspendidas.</li>
+                        <li>Nos reservamos el derecho de rechazar o cancelar cualquier registro sin expresión de causa.</li>
+                    </ul>
+
+                    <h5>4. Uso Aceptable de la Plataforma</h5>
+                    <p>Te comprometes a no realizar ninguna de las siguientes conductas:</p>
+                    <ol>
+                        <li>Utilizar la Plataforma para fines ilegales, fraudulentos o contrarios a la moral y buenas costumbres.</li>
+                        <li>Intentar acceder a cuentas de terceros o a sistemas restringidos.</li>
+                        <li>Realizar ingeniería inversa, descompilar o copiar el código fuente.</li>
+                        <li>Enviar spam, malware, virus o cualquier código malicioso.</li>
+                        <li>Publicar contenido difamatorio, discriminatorio, pornográfico o que vulnere derechos de terceros.</li>
+                        <li>Sobrecargar intencionadamente los servidores (ataques DDoS).</li>
+                    </ol>
+
+                    <h5>5. Propiedad Intelectual</h5>
+                    <p>Todo el Contenido de la Plataforma (diseños, logotipos, fotografías, textos, nombres comerciales, marcas) es propiedad exclusiva de Tamagotchi Salud Mental o de sus licenciantes y está protegido por las leyes de propiedad intelectual mexicanas e internacionales. Queda prohibida su reprodución total o parcial sin autorización expresa por escrito.</p>
+
+                    <h5>6. Limitación de Responsabilidad</h5>
+                    <ul>
+                        <li>La Plataforma se ofrece “tal cual” y “según disponibilidad”.</li>
+                        <li>No garantizamos que el servicio sea ininterrumpido, libre de errores o virus.</li>
+                        <li>No seremos responsables por daños indirectos, incidentales, especiales o consecuentes derivados del uso o imposibilidad de uso de la Plataforma.</li>
+                        <li>La responsabilidad total máxima será el monto pagado por el Usuario en los últimos 12 meses (en caso de servicios de pago).</li>
+                    </ul>
+
+                    <h5>7. Modificaciones al Servicio y a los T&C</h5>
+                    <p>Nos reservamos el derecho de modificar, suspender o discontinuar total o parcialmente la Plataforma en cualquier momento. Asimismo, podremos actualizar estos T&C. Las versiones actualizadas serán publicadas en esta misma sección y se te notificaremos por correo electrónico con al menos 15 días de anticipación. El uso continuado tras la entrada en vigor de los cambios implicará tu aceptación.</p>
+
+                    <h5>8. Terminación de la Cuenta</h5>
+                    <p>Podemos suspender o cancelar tu cuenta de manera inmediata si:</p>
+                    <ul>
+                        <li>Incumples cualquiera de estos T&C.</li>
+                        <li>Detectamos actividad fraudulenta o sospechosa.</li>
+                        <li>Recibimos órdenes judiciales o requerimientos de autoridad competente.</li>
+                    </ul>
+                    <p>En caso de terminación, perderás acceso a tu cuenta y a cualquier contenido asociado.</p>
+
+                    <h5>9. Ley Aplicable y Jurisdicción</h5>
+                    <p>Estos T&C se rigen por las leyes de los Estados Unidos Mexicanos. Cualquier controversia será resuelta ante los tribunales competentes de la Ciudad de México, renunciando expresamente a cualquier otro fuero.</p>
+
+                    <h5>10. Contacto</h5>
+                    <p>Para cualquier duda, aclaración o ejercicio de derechos: soporte@tamagotchi.mx</p>
+
+                    <p><strong>Al crear tu cuenta declaras haber leído, entendido y aceptado íntegramente los presentes Términos y Condiciones de Uso.</strong></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Aviso de Privacidad -->
+    <div class="modal fade" id="modalPrivacidad" tabindex="-1" aria-labelledby="modalPrivacidadLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalPrivacidadLabel">Aviso de Privacidad Integral - Tamagotchi Salud Mental</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Última actualización: 08 de diciembre de 2025</strong></p>
+
+                    <p>En cumplimiento de la <strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</strong>, su Reglamento y los Lineamientos del Aviso de Privacidad, Tamagotchi Salud Mental (en adelante “nosotros” o “el Responsable”) con domicilio ficticio en Av. Insurgentes Sur 1234, Col. Del Valle, CDMX, C.P. 03100, pone a tu disposición el presente Aviso de Privacidad.</p>
+
+                    <h5>1. Identidad y domicilio del Responsable</h5>
+                    <p><strong>Tamagotchi Salud Mental</strong>, persona moral constituida conforme a las leyes mexicanas, es el responsable del tratamiento de tus datos personales.</p>
+
+                    <h5>2. Datos personales que recabamos</h5>
+                    <p>Al registrarte recabamos de manera directa:</p>
+                    <ul>
+                        <li>Nombre de usuario</li>
+                        <li>Correo electrónico</li>
+                        <li>Contraseña (almacenada con cifrado bcrypt)</li>
+                    </ul>
+                    <p>No recabamos datos sensibles (origen racial, religión, salud, etc.).</p>
+
+                    <h5>3. Finalidades del tratamiento</h5>
+                    <p><strong>Finalidades primarias (necesarias para el servicio):</strong></p>
+                    <ol>
+                        <li>Crear y administrar tu cuenta de usuario.</li>
+                        <li>Autenticarte, enviarte notificaciones y mejorar el servicio.</li>
+                    </ol>
+                    <p><strong>Finalidades secundarias (opcionales):</strong></p>
+                    <ol>
+                        <li>Envío de boletines informativos y promociones.</li>
+                        <li>Estadísticas internas de uso.</li>
+                    </ol>
+                    <p>En caso de no querer que tus datos sean tratados para finalidades secundarias, podrás manifestarlo enviando un correo a privacidad@tamagotchi.mx</p>
+
+                    <h5>4. Ubicación y almacenamiento de los datos</h5>
+                    <p>Los datos personales se almacenan en un archivo seguro <code>usuarios.json</code> ubicado en el servidor local de Tamagotchi Salud Mental, alojado en un entorno controlado con acceso restringido. Se aplican medidas de cifrado en reposo y en tránsito (TLS 1.3). Los respaldos se realizan de forma encriptada y se conservan por un máximo de 30 días.</p>
+
+                    <h5>5. Transferencias de datos</h5>
+                    <p>Tus datos podrán ser transferidos a:</p>
+                    <ul>
+                        <li>Autoridades competentes cuando así lo exija la ley.</li>
+                        <li>Proveedores de servicios tecnológicos (hosting, CDN) ubicados en EE.UU., bajo cláusulas de protección de datos.</li>
+                    </ul>
+                    <p>No realizamos transferencias a terceros con fines comerciales.</p>
+
+                    <h5>6. Medidas de seguridad</h5>
+                    <p>Implementamos medidas administrativas, técnicas y físicas:</p>
+                    <ul>
+                        <li>Cifrado TLS 1.3 en tránsito.</li>
+                        <li>Hash bcrypt para contraseñas.</li>
+                        <li>Firewall y monitoreo de intrusos.</li>
+                        <li>Respaldo cifrado de bases de datos.</li>
+                    </ul>
+                    <p>Aunque empleamos las mejores prácticas, ningún sistema es 100% infalible.</p>
+
+                    <h5>7. Derechos ARCO</h5>
+                    <p>Tienes derecho a:</p>
+                    <ul>
+                        <li><strong>Acceso:</strong> Conocer qué datos tenemos y cómo los usamos.</li>
+                        <li><strong>Rectificación:</strong> Corregir datos inexactos.</li>
+                        <li><strong>Cancelación:</strong> Eliminar tu cuenta y datos (salvo obligaciones legales).</li>
+                        <li><strong>Oposición:</strong> Negarte al uso para finalidades secundarias.</li>
+                    </ul>
+                    <p>Para ejercerlos envía solicitud a arco@tamagotchi.mx incluyendo:</p>
+                    <ol>
+                        <li>Nombre completo y correo registrado.</li>
+                        <li>Descripción clara del derecho a ejercer.</li>
+                        <li>Copia de identificación oficial.</li>
+                    </ol>
+                    <p>Responderemos en un plazo máximo de 20 días hábiles.</p>
+
+                    <h5>8. Revocación del consentimiento</h5>
+                    <p>Puedes revocar tu consentimiento en cualquier momento enviando solicitud a la misma dirección. La revocación implicará la cancelación de tu cuenta.</p>
+
+                    <h5>9. Uso de cookies y tecnologías similares</h5>
+                    <p>Utilizamos cookies de sesión estrictamente necesarias. No empleamos cookies de marketing ni de terceros.</p>
+
+                    <h5>10. Cambios al Aviso de Privacidad</h5>
+                    <p>Cualquier modificación será publicada en esta sección y notificada por correo con 15 días de anticipación. El uso continuado implica aceptación.</p>
+
+                    <h5>11. Autoridad</h5>
+                    <p>En caso de controversia, puedes acudir al Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales (INAI).</p>
+
+                    <h5>12. Contacto</h5>
+                    <p>Correo: privacidad@tamagotchi.mx<br>
+                    Horario de atención: Lunes a viernes de 9:00 a 18:00 hrs (CDMX)</p>
+
+                    <p><strong>Al registrarte aceptas este tratamiento de datos conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (México).</strong></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Registro
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const usuario = document.getElementById('usuario').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const contrasena = document.getElementById('contrasena').value.trim();
+            const aceptarTerminos = document.getElementById('aceptarTerminos').checked;
+            const mensaje = document.getElementById('mensaje');
+            const btnRegister = document.getElementById('btnRegister');
+
+            if (!usuario || !correo || !contrasena) {
+                mensaje.textContent = 'Por favor, completa todos los campos.';
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(correo)) {
+                mensaje.textContent = 'Por favor, ingresa un correo electrónico válido.';
+                return;
+            }
+
+            if (!validarContrasena(contrasena)) {
+                return;
+            }
+
+            if (!aceptarTerminos) {
+                mensaje.textContent = 'Debes aceptar los Términos y Condiciones y el Aviso de Privacidad.';
+                return;
+            }
+
+            btnRegister.disabled = true;
+            btnRegister.textContent = 'Creando cuenta...';
+
+            try {
+                const res = await fetch('http://localhost:3000/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ usuario, correo, contrasena }),
+                });
+
+                const data = await res.json();
+
+                mensaje.classList.remove('text-danger');
+                mensaje.classList.add(res.ok ? 'text-success' : 'text-danger');
+                mensaje.textContent = data.mensaje || (res.ok ? 'Cuenta creada exitosamente. Redirigiendo...' : 'Error al crear la cuenta.');
+
+                if (res.ok) {
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                }
+            } catch (error) {
+                mensaje.classList.remove('text-success');
+                mensaje.classList.add('text-danger');
+                mensaje.textContent = 'Error al conectar con el servidor.';
+                console.error('Error en registro:', error);
+            } finally {
+                btnRegister.disabled = false;
+                btnRegister.textContent = 'Crear Cuenta';
+            }
+        });
+
+        // Validación de contraseña (mantenida del original)
+        function validarContrasena(contrasena) {
+            const mensaje = document.getElementById('mensaje');
+            mensaje.textContent = '';
+
+            if (contrasena.length < 8) {
+                mensaje.textContent = 'La contraseña debe tener al menos 8 caracteres.';
+                return false;
+            }
+            if (!/[A-Z]/.test(contrasena)) {
+                mensaje.textContent = 'La contraseña debe incluir al menos una letra mayúscula.';
+                return false;
+            }
+            if (!/[a-z]/.test(contrasena)) {
+                mensaje.textContent = 'La contraseña debe incluir al menos una letra minúscula.';
+                return false;
+            }
+            if (!/[^a-zA-Z0-9]/.test(contrasena)) {
+                mensaje.textContent = 'La contraseña debe incluir al menos un carácter especial.';
+                return false;
+            }
+            for (let i = 0; i < contrasena.length - 1; i++) {
+                if (/[0-9]/.test(contrasena[i]) && /[0-9]/.test(contrasena[i + 1])) {
+                    const num1 = parseInt(contrasena[i]);
+                    const num2 = parseInt(contrasena[i + 1]);
+                    if (num2 === num1 + 1) {
+                        mensaje.textContent = 'La contraseña no puede contener números consecutivos.';
+                        return false;
+                    }
+                }
+            }
+            for (let i = 0; i < contrasena.length - 1; i++) {
+                const char1 = contrasena[i].toLowerCase();
+                const char2 = contrasena[i + 1].toLowerCase();
+                if (/[a-z]/.test(char1) && /[a-z]/.test(char2)) {
+                    if (char2.charCodeAt(0) === char1.charCodeAt(0) + 1) {
+                        mensaje.textContent = 'La contraseña no puede contener letras consecutivas (alfabéticamente).';
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos de Relajación - Tamagotchi Salud Mental</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text: #2d3436;
+            --muted: #636e72;
+            --border: #dfe6e9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: white;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        .back-button {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 35px rgba(108,92,231,0.2);
+        }
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: #000;
+            overflow: hidden;
+        }
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.08);
+        }
+        .play-icon {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(108,92,231,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .video-info {
+            padding: 1.2rem;
+        }
+        .video-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        .video-desc {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .tags {
+            margin-top: 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .tag {
+            background: #e8f0fe;
+            color: var(--primary);
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .videos-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-button">Regresar</a>
+            <h1>Videos de Relajación</h1>
+            <p>Encuentra un momento de paz con meditaciones guiadas, sonidos de naturaleza y música suave. Todos los videos duran menos de 5 minutos.</p>
+        </header>
+
+        <div class="videos-grid">
+
+            <!-- Video 1 -->
+            <div class="video-card" onclick="reproducir('https://www.youtube.com/embed/vr7oKogGLeM?si=j_u3EmlIG8Le4haB')">
+                <div class="video-thumbnail">
+                    <img src="/public/img/Meditacion.png" alt="Meditación">
+                    <div class="play-icon">Play</div>
+                    <span class="duration">5:00</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">Respiración Profunda 4-7-8</h3>
+                    <p class="video-desc">Meditación guiada para calmar la ANSIEDAD.</p>
+                    <div class="tags">
+                        <span class="tag">Ansiedad</span>
+                        <span class="tag">Respiración</span>
+                        <span class="tag">5 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-card" onclick="reproducir('https://www.youtube.com/embed/inpok4MKVLM')">
+                <div class="video-thumbnail">
+                    <img src="https://img.youtube.com/vi/inpok4MKVLM/maxresdefault.jpg" alt="Bosque tranquilo">
+                    <div class="play-icon">Play</div>
+                    <span class="duration">3:45</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">Sonidos del Bosque al Atardecer</h3>
+                    <p class="video-desc">Pájaros, brisa suave y hojas. Ideal para desconectar después de un día pesado.</p>
+                    <div class="tags">
+                        <span class="tag">Naturaleza</span>
+                        <span class="tag">Relajación</span>
+                        <span class="tag">Sin voz</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="video-card" onclick="reproducir('https://www.youtube.com/embed/HdaOTfQmT_c?si=XLzMK7HN0P4its31')">
+                <div class="video-thumbnail">
+                    <img src="/public/img/estres.png" alt="Meditación guiada">
+                    <div class="play-icon">Play</div>
+                    <span class="duration">4:43</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">Meditación para Soltar el Estrés</h3>
+                    <p class="video-desc">Voz suave que te guía a liberar tensiones acumuladas del día.</p>
+                    <div class="tags">
+                        <span class="tag">Meditación guiada</span>
+                        <span class="tag">Estrés</span>
+                        <span class="tag">5 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 4 -->
+            <div class="video-card" onclick="reproducir('https://www.youtube.com/embed/1ZYbU82GVz4')">
+                <div class="video-thumbnail">
+                    <img src="https://img.youtube.com/vi/1ZYbU82GVz4/maxresdefault.jpg" alt="Lluvia suave">
+                    <div class="play-icon">Play</div>
+                    <span class="duration">4:30</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">Lluvia Suave en la Ventana</h3>
+                    <p class="video-desc">Sonido ambiente de lluvia tranquila. Perfecto para estudiar o dormir.</p>
+                    <div class="tags">
+                        <span class="tag">Lluvia</span>
+                        <span class="tag">Sueño</span>
+                        <span class="tag">Sin voz</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal para reproducir video (opcional) -->
+    <div id="videoModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:20px;">
+        <div style="max-width:900px; margin:0 auto; position:relative; padding-top:56.25%;">
+            <iframe id="youtubePlayer" style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        <button onclick="document.getElementById('videoModal').style.display='none'" style="position:absolute; top:20px; right:30px; background:none; border:none; color:white; font-size:2rem; cursor:pointer;">×</button>
+    </div>
+
+    <script>
+        function reproducir(videoId) {
+            document.getElementById('youtubePlayer').src = videoId + '?autoplay=1';
+            document.getElementById('videoModal').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!-- Botón para cerrar sesión -->
+<button onclick="cerrarSesion()" class="btn btn-danger">Cerrar sesión</button> <!-- Llama a la función cerrarSesion al hacer clic, con estilo Bootstrap (botón rojo) -->
+
+<script>
+  // Define la función para cerrar sesión
+  function cerrarSesion() {
+    // Envía una solicitud GET al endpoint de cierre de sesión
+    fetch('http://localhost:3000/api/logout')
+      .then(res => res.json()) // Convierte la respuesta del servidor a JSON
+      .then(() => window.location.href = 'login.html'); // Redirige a login.html tras la respuesta
+  }
+</script>

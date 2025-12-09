@@ -1,0 +1,40 @@
+[
+  {
+    "usuario": "Emilia",
+    "correo": "emy@gmail.com",
+    "contrasena": "12345",
+    "telefono": "4493302284"
+  },
+  {
+    "usuario": "admin",
+    "correo": "adminall@gmail.com",
+    "contrasena": "ad123.",
+    "telefono": "4493452119"
+  },
+  {
+    "usuario": "Roberto",
+    "correo": "roberto@gmail.com",
+    "contrasena": "rob23.",
+    "telefono": "4499904566"
+  },
+  {
+    "usuario": "luepe",
+    "correo": "lupe@gmail.com",
+    "contrasena": "Lupe2874!!"
+  },
+  {
+    "usuario": "azul",
+    "correo": "azul@gmail.com",
+    "contrasena": "Weee2638#"
+  },
+  {
+    "usuario": "amezcua",
+    "correo": "amezcua@gmail.com",
+    "contrasena": "Amezcua258$"
+  },
+  {
+    "usuario": "sofia",
+    "correo": "sofia@gmail.com",
+    "contrasena": "Emilia 2846\""
+  }
+]

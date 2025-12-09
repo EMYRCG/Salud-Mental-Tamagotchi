@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro Diario de Estado Emocional</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #74b9ff, #a29bfe); margin: 0; padding: 30px 20px; min-height: 100vh; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .card { background: white; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.18); overflow: hidden; }
+    .header { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: white; text-align: center; padding: 60px 20px; }
+    .header h1 { font-size: 3rem; margin: 0; font-weight: 700; }
+    .content { padding: 60px 40px; text-align: center; }
+    .fecha-hoy { font-size: 2rem; color: #6c5ce7; margin-bottom: 50px; font-weight: 600; }
+    .emociones-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 60px; margin: 50px 0; }
+    .emoji-opcion { cursor: pointer; transition: all 0.4s ease; text-align: center; }
+    .emoji-opcion:hover { transform: translateY(-20px) scale(1.1); }
+    .emoji-opcion.seleccionado { transform: scale(1.25); }
+    .emoji-circulo {
+      width: 150px; height: 150px; border-radius: 50%; overflow: hidden;
+      margin: 0 auto 18px; border: 7px solid #f0f0f0;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2); transition: all 0.4s;
+    }
+    .emoji-opcion:hover .emoji-circulo,
+    .emoji-opcion.seleccionado .emoji-circulo {
+      border-color: #6c5ce7; box-shadow: 0 25px 50px rgba(108,92,231,0.4);
+    }
+    .emoji-circulo img { width: 100%; height: 100%; object-fit: cover; }
+    .etiqueta { font-size: 1.4rem; font-weight: 600; color: #2d3436; }
+    .emoji-opcion.seleccionado .etiqueta { color: #6c5ce7; font-weight: 700; }
+    .nota { margin: 60px auto; max-width: 700px; }
+    textarea { width: 100%; padding: 25px; border-radius: 20px; border: 3px solid #e0e7ff; font-size: 1.2rem; min-height: 150px; resize: none; }
+    .btn-guardar { background: linear-gradient(135deg, #00d2d3, #00a8a8); color: white; border: none; padding: 20px 80px; border-radius: 50px; font-size: 1.6rem; font-weight: 700; cursor: pointer; margin-top: 40px; }
+    .grafica { padding: 70px 60px; background: #f8f9fa; }
+    canvas { background: white; border-radius: 25px; padding: 35px; box-shadow: 0 12px 35px rgba(0,0,0,0.12); }
+    .mensaje { margin-top: 30px; font-size: 1.6rem; font-weight: bold; color: #6c5ce7; }
+    .back-button {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+
+      <div class="header">
+        <a href="index.html" class="back-button">Regresar</a>
+        <h1>¿Cómo te sientes hoy?</h1>
+        <p>Registro diario de tu estado emocional • 100% privado</p>
+      </div>
+
+      <div class="content">
+        <div class="fecha-hoy" id="fecha-hoy"></div>
+
+        <div class="emociones-grid">
+
+          <div class="emoji-opcion" data-valor="muy-feliz">
+            <div class="emoji-circulo">
+              <img src="/public/img/muy feliz.png" alt="Muy feliz">
+            </div>
+            <div class="etiqueta">Muy feliz</div>
+          </div>
+
+          <div class="emoji-opcion" data-valor="feliz">
+            <div class="emoji-circulo">
+              <img src="/public/img/feliz.png" alt="Feliz">
+            </div>
+            <div class="etiqueta">Feliz</div>
+          </div>
+
+          <div class="emoji-opcion" data-valor="tranquilo">
+            <div class="emoji-circulo">
+              <img src="/public/img/tranquilo.png" alt="Tranquilo">
+            </div>
+            <div class="etiqueta">Tranquilo</div>
+          </div>
+
+          <div class="emoji-opcion" data-valor="neutral">
+            <div class="emoji-circulo">
+              <img src="/public/img/neutral.png" alt="Neutral">
+            </div>
+            <div class="etiqueta">Neutral</div>
+          </div>
+
+          <div class="emoji-opcion" data-valor="triste">
+            <div class="emoji-circulo">
+              <img src="/public/img/triste.png" alt="Triste">
+            </div>
+            <div class="etiqueta">Triste</div>
+          </div>
+
+          <div class="emoji-opcion" data-valor="enojado">
+            <div class="emoji-circulo">
+              <img src="/public/img/enojado.png" alt="Enojado">
+            </div>
+            <div class="etiqueta">Enojado</div>
+          </div>
+
+          <div class="emoji-opcion" data-valor="ansioso">
+            <div class="emoji-circulo">
+              <img src="/public/img/ansioso.png" alt="Ansioso">
+            </div>
+            <div class="etiqueta">Ansioso</div>
+          </div>
+
+        </div>
+
+        <div class="nota">
+          <textarea id="nota-diaria" placeholder="¿Quieres escribir algo más sobre cómo te sientes hoy? (Opcional)"></textarea>
+        </div>
+
+        <button class="btn-guardar" id="btn-guardar">Guardar mi emoción de hoy</button>
+        <div id="mensaje" class="mensaje"></div>
+      </div>
+
+      <div class="grafica">
+        <h2 class="text-center mb-5" style="color:#6c5ce7; font-size:2.3rem;">Tu progreso emocional - Últimos 30 días</h2>
+        <canvas id="miGrafica"></canvas>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('fecha-hoy').textContent = new Date().toLocaleDateString('es-MX', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    }).replace(/^\w/, c => c.toUpperCase());
+
+    let emocionHoy = null;
+
+    document.querySelectorAll('.emoji-opcion').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.emoji-opcion').forEach(e => e.classList.remove('seleccionado'));
+        el.classList.add('seleccionado');
+        emocionHoy = el.dataset.valor;
+      });
+    });
+
+    document.getElementById('btn-guardar').addEventListener('click', () => {
+      if (!emocionHoy) return alert('Selecciona una emoción');
+
+      const hoy = new Date().toISOString().slice(0,10);
+      const nota = document.getElementById('nota-diaria').value.trim();
+
+      let registros = JSON.parse(localStorage.getItem('emocionesDiarias') || '[]');
+      registros = registros.filter(r => r.fecha !== hoy);
+
+      const valores = { 'muy-feliz':6, 'feliz':5, 'tranquilo':4, 'neutral':3, 'triste':2, 'enojado':1, 'ansioso':1.5 };
+
+      registros.push({ fecha: hoy, emocion: emocionHoy, valor: valores[emocionHoy], nota });
+      if (registros.length > 30) registros = registros.slice(-30);
+      localStorage.setItem('emocionesDiarias', JSON.stringify(registros));
+
+      document.getElementById('mensaje').textContent = '¡Guardado con éxito!';
+      setTimeout(() => document.getElementById('mensaje').textContent = '', 5000);
+      actualizarGrafica();
+    });
+
+    let grafica;
+    function actualizarGrafica() {
+      const datos = JSON.parse(localStorage.getItem('emocionesDiarias') || '[]');
+      const ultimos30 = datos.slice(-30).reverse();
+      const etiquetas = ultimos30.map(r => new Date(r.fecha).toLocaleDateString('es-MX', {day:'numeric', month:'short'}));
+      const valores = ultimos30.map(r => r.valor);
+
+      if (grafica) grafica.destroy();
+      grafica = new Chart(document.getElementById('miGrafica'), {
+        type: 'line',
+        data: { labels: etiquetas.length ? etiquetas : ['Hoy'], datasets: [{ data: valores.length ? valores : [3], borderColor: '#6c5ce7', backgroundColor: 'rgba(108,92,231,0.15)', tension: 0.4, fill: true, pointRadius: 10 }] },
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 6, ticks: { stepSize: 1, callback: v => ({6:'Muy feliz',5:'Feliz',4:'Tranquilo',3:'Neutral',2:'Triste',1:'Enojado',1.5:'Ansioso'}[v] || '') } } } }
+      });
+    }
+
+    window.onload = () => {
+      actualizarGrafica();
+      const hoy = new Date().toISOString().slice(0,10);
+      const datos = JSON.parse(localStorage.getItem('emocionesDiarias') || '[]');
+      const hoyRegistro = datos.find(r => r.fecha === hoy);
+      if (hoyRegistro) {
+        document.querySelector(`.emoji-opcion[data-valor="${hoyRegistro.emocion}"]`).classList.add('seleccionado');
+        document.getElementById('nota-diaria').value = hoyRegistro.nota || '';
+        emocionHoy = hoyRegistro.emocion;
+      }
+    };
+  </script>
+</body>
+</html>

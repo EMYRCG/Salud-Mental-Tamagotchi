@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansiedad y Bienestar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Soft blue gradient */
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #edeef0; /* Dark blue for header */
+        }
+        .navbar {
+            background: #F5F7FA; /* Light gray for navbar */
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-toggler {
+            border: none;
+        }
+        .navbar-nav .nav-item{
+            color: #4A5568; /* Blue-gray for nav links */
+            font-weight: 500;
+            transition: color 0.3s ease;
+            margin: 10px;
+        }
+        .navbar-nav .nav-item:hover {
+            color: #A78BFA; /* Light purple for hover */
+        }
+        .content-section {
+            background: #FFFFFF; /* White for content areas */
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #E8E1F4; /* Subtle purple accent */
+        }
+        .content-section h2 {
+            color: #2C3E50; /* Dark blue for main headers */
+            font-weight: 600;
+        }
+        .content-section h3 {
+            color: #4A5568; /* Blue-gray for subheaders */
+        }
+        .content-section p, .content-section li {
+            color: #4A5568; /* Blue-gray for text */
+            line-height: 1.6;
+        }
+        .btn-logout {
+            border-radius: 8px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            background: #6B7280; /* Gray for button */
+            border: none;
+            color: white;
+            transition: background 0.3s ease;
+        }
+        .btn-logout:hover {
+            background: #A78BFA; /* Purple for button hover */
+            color: #FFFFFF;
+        }
+        .alert {
+            border-radius: 8px;
+            animation: fadeIn 0.5s ease-in;
+            background: #E8E1F4; /* Light purple for alerts */
+            color: #2C3E50; /* Dark blue for alert text */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="container">
+        <div class="header">
+            <h1>Ansiedad y Bienestar</h1>
+            <button class="btn btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li>
+                            <a  href="diario.html" class="nav-item">Diario</a>
+                        </li>
+                        <li >
+                            <a  href="videos.html" class="nav-item">Videos de Relajación</a>
+                        </li>
+                        <li>
+                            <a  href="chats.html" class="nav-item">Ayuda Psicológica Chat</a>
+                        </li>
+                         <li>
+                            <a  href="emociones.html" class="nav-item">Registro de emocional</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="content-section" id="ayuda">
+            <h2>Ayuda Psicológica</h2>
+            <h3>¿Qué es la ansiedad?</h3>
+            <p>
+                La ansiedad es una respuesta natural del cuerpo ante situaciones de estrés o peligro. Es una emoción caracterizada por sentimientos de preocupación, nerviosismo o miedo, a menudo acompañados de síntomas físicos como taquicardia, sudoración o tensión muscular. Aunque es normal experimentar ansiedad en ciertas circunstancias, cuando se vuelve persistente o abrumadora, puede interferir con la vida diaria y requerir atención profesional.
+            </p>
+            <h3>¿Cómo ayudarte?</h3>
+            <p>
+                Para manejar la ansiedad, puedes probar las siguientes estrategias:
+                <ul>
+                    <li><strong>Respiración profunda:</strong> Practica ejercicios de respiración lenta para calmar el sistema nervioso.</li>
+                    <li><strong>Meditación y mindfulness:</strong> Dedica unos minutos al día para enfocarte en el presente y reducir pensamientos ansiosos.</li>
+                    <li><strong>Actividad física:</strong> El ejercicio regular, como caminar o yoga, puede reducir los niveles de estrés.</li>
+                    <li><strong>Buscar apoyo:</strong> Hablar con un amigo, familiar o profesional de la salud mental puede marcar una gran diferencia.</li>
+                    <li><strong>Establecer rutinas:</strong> Mantener un horario regular para dormir y comer ayuda a estabilizar el estado de ánimo.</li>
+                </ul>
+                Si la ansiedad persiste, considera consultar a un psicólogo o psiquiatra para explorar opciones como la terapia cognitivo-conductual (TCC) o, en algunos casos, medicación.
+            </p>
+            <h3>Estadísticas de la OMS</h3>
+            <p>
+                Según la Organización Mundial de la Salud (OMS):
+                <ul>
+                    <li>Se estima que 264 millones de personas en todo el mundo sufren de trastornos de ansiedad, lo que los convierte en una de las condiciones de salud mental más comunes.</li>
+                    <li>Las mujeres tienen el doble de probabilidades de experimentar ansiedad que los hombres.</li>
+                    <li>La ansiedad y la depresión juntas causan una pérdida económica global de aproximadamente 1 billón de dólares al año debido a la reducción de la productividad.</li>
+                    <li>En muchos países, menos del 50% de las personas con trastornos de ansiedad reciben tratamiento adecuado.</li>
+                </ul>
+                Estas estadísticas destacan la importancia de buscar ayuda y aumentar la conciencia sobre la salud mental.
+            </p>
+        </div>
+        <div class="content-section" id="diario">
+            <h2>Diario</h2>
+            <p>
+                Llevar un diario puede ser una herramienta poderosa para gestionar la ansiedad. Escribe tus pensamientos, emociones y experiencias diarias para identificar patrones y reflexionar sobre tus sentimientos. Puedes incluir:
+                <ul>
+                    <li>Lo que te preocupa y por qué.</li>
+                    <li>Pequeños logros que te hagan sentir bien.</li>
+                    <li>Metas para el día siguiente.</li>
+                </ul>
+                Dedica 10-15 minutos al día a esta práctica para fomentar la autoconciencia y el bienestar emocional.
+            </p>
+        </div>
+        <div class="content-section" id="videos">
+            <h2>Videos de Relajación</h2>
+            <p>
+                Los videos de relajación, como meditaciones guiadas, sonidos de la naturaleza o ejercicios de respiración, pueden ayudarte a reducir el estrés y encontrar calma. Aquí tienes algunas recomendaciones:
+                <ul>
+                    <li><strong>Meditación guiada:</strong> Busca videos en plataformas como YouTube con meditaciones de 5-20 minutos.</li>
+                    <li><strong>Sonidos de la naturaleza:</strong> Escucha grabaciones de lluvia, olas del mar o bosques para relajarte.</li>
+                    <li><strong>Yoga para principiantes:</strong> Videos que combinen movimiento suave y respiración consciente.</li>
+                </ul>
+                Dedica un momento del día para ver o escuchar estos recursos en un espacio tranquilo.
+            </p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Inactivity timeout handling
+        let inactivityTimeout;
+        const INACTIVITY_LIMIT = 3 * 60 * 1000; // 3 minutes in milliseconds
+
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimeout);
+            inactivityTimeout = setTimeout(cerrarSesion, INACTIVITY_LIMIT);
+        }
+
+        // Monitor user activity
+        window.addEventListener('mousemove', resetInactivityTimer);
+        window.addEventListener('keypress', resetInactivityTimer);
+        window.addEventListener('click', resetInactivityTimer);
+
+        async function cerrarSesion() {
+            try {
+                await fetch('http://localhost:3000/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                alert('Sesión cerrada por inactividad o acción manual.');
+                window.location.href = 'login.html';
+            } catch (error) {
+                console.error('Error al cerrar sesión:', error);
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+                resetInactivityTimer();
+            });
+        });
+    </script>
+</body>
+</html>
